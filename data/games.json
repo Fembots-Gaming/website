@@ -2,55 +2,56 @@
   "contactEmail": "",
   "games": [
     {
-      "slug": "midnight-broker",
-      "title": "Midnight Broker",
-      "status": "coming-soon",
-      "inReview": true,
-      "release": "Coming soon",
+      "slug": "dope-detective",
+      "title": "Dope Detective",
+      "status": "released",
+      "inReview": false,
+      "release": "",
       "playUrl": "",
-      "cover": "assets/mb/cover-tall.webp",
-      "coverAlt": "The Night Broker, a masked ghost with a katana, in front of red lanterns",
-      "logo": "assets/mb/logo.webp",
-      "blurb": "A 5×4 cluster slot set in a lantern-lit night market. Every win lights its cells, and when the Night Broker drifts in, every lit lantern flips open for cash or a multiplier.",
+      "cover": "assets/dd/cover-tall.webp",
+      "coverAlt": "The hustler opening his coat full of goods to the detective, who holds up her badge in a lamp-lit back alley",
+      "logo": "assets/dd/logo.webp",
+      "blurb": "A 5×5 lines slot set in a back alley. VS symbols start a duel between the hustler and the detective, and the winner turns the whole reel wild with a multiplier.",
       "rtp": "96.70%",
-      "maxWin": "25,000x",
-      "grid": "5×4 Cluster",
-      "lead": "A 5×4 cluster slot in a lantern-lit night market. Every win lights its cells, and when the Night Broker lands, every lit lantern flips open for cash or a multiplier.",
+      "maxWin": "50,000x",
+      "grid": "5×5 Lines",
+      "lead": "A 5×5 lines slot set in a back alley. VS symbols start a duel between the hustler and the detective, and the winner turns the whole reel wild with a multiplier. In free spins those reels stick and grow every spin.",
       "chips": [
         { "value": "96.70%", "label": "RTP" },
-        { "value": "25,000x", "label": "Max win" },
-        { "value": "5×4", "label": "Cluster pays" },
-        { "value": "7", "label": "Game modes" }
+        { "value": "50,000x", "label": "Max win" },
+        { "value": "15", "label": "Paylines" },
+        { "value": "8", "label": "Game modes" }
       ],
       "steps": [
-        { "title": "Light the cells.", "text": "Winning clusters light the cells they sat on." },
-        { "title": "The Broker collects.", "text": "Lit lanterns reveal 0.2x to 500x, or ×2 and ×3 multipliers." },
-        { "title": "Break the seals.", "text": "3, 4 or 5 Seals open the Regular, Super or Mystery bonus." }
+        { "title": "Line up 3 or more.", "text": "3 to 5 of a symbol on a line, from the first reel, pay." },
+        { "title": "Land a VS.", "text": "On reels 2, 3 and 4 the hustler and the detective face off, and the winner turns the reel wild with their multiplier. Lines through several add them up." },
+        { "title": "Collect FS scatters.", "text": "3, 4 or 5 start The Raid, Stakeout or Last Call." }
       ],
       "symbols": [
-        { "image": "assets/mb/H4_tessen.webp", "name": "War Fan", "pay": "up to 75x", "special": false },
-        { "image": "assets/mb/H3_katana.webp", "name": "Katana", "pay": "up to 40x", "special": false },
-        { "image": "assets/mb/H2_bonsai.webp", "name": "Bonsai", "pay": "up to 25x", "special": false },
-        { "image": "assets/mb/H1_crane.webp", "name": "Crane", "pay": "up to 15x", "special": false },
-        { "image": "assets/mb/W_chest.webp", "name": "Treasure Chest", "pay": "Wild", "special": true },
-        { "image": "assets/mb/token_lantern_gold.webp", "name": "Gold Lantern", "pay": "Multiplier", "special": true }
+        { "image": "assets/dd/H1.webp", "name": "Powder", "pay": "up to 15x", "special": false },
+        { "image": "assets/dd/H2.webp", "name": "Pills", "pay": "up to 4.5x", "special": false },
+        { "image": "assets/dd/H3.webp", "name": "Weed", "pay": "up to 3x", "special": false },
+        { "image": "assets/dd/H4.webp", "name": "Mushrooms", "pay": "up to 2.4x", "special": false },
+        { "image": "assets/dd/W.webp", "name": "Stash Case", "pay": "Wild, up to 15x", "special": true },
+        { "image": "assets/dd/V.webp", "name": "VS", "pay": "Wild reel with a multiplier", "special": true }
       ],
       "bonuses": [
-        { "trigger": "3", "triggerLabel": "Seals", "name": "Regular Bonus", "text": "8 spins. Lit cells stay lit for the whole bonus. 3 Seals add 4 more spins.", "highlight": false },
-        { "trigger": "4", "triggerLabel": "Seals", "name": "Super Bonus", "text": "10 spins with 6 cells lit from the start, and every collection pays at least ×3.", "highlight": false },
-        { "trigger": "5", "triggerLabel": "Seals", "name": "Mystery Bonus", "text": "10 spins with 4 cells lit from the start. Reached only with 5 Seals or from a Mystery Bonus buy.", "highlight": true }
+        { "trigger": "3", "triggerLabel": "FS", "name": "The Raid", "text": "10 free spins on a clear board. VS reels that land stick to their reels and grow +1 every spin.", "highlight": false },
+        { "trigger": "4", "triggerLabel": "FS", "name": "Stakeout", "text": "12 free spins, starting with a VS reel locked in place.", "highlight": false },
+        { "trigger": "5", "triggerLabel": "FS", "name": "Last Call", "text": "12 free spins, starting with 2 VS reels locked in place.", "highlight": true }
       ],
-      "bonusNote": "",
+      "bonusNote": "3 or more FS scatters during a bonus add 5 more free spins.",
       "modes": [
         { "name": "Base game", "note": "", "cost": "1x" },
-        { "name": "Extra Chance", "note": "Bonuses about 1.7× as often", "cost": "1.25x" },
-        { "name": "Feature Spins", "note": "The Broker on every board, 6 smaller lanterns lit", "cost": "5x" },
-        { "name": "Moonlit Spins", "note": "All 20 cells lit, every collect at least ×10", "cost": "500x" },
-        { "name": "Regular Bonus", "note": "", "cost": "100x" },
-        { "name": "Mystery Bonus", "note": "Regular, Super or Mystery", "cost": "200x" },
-        { "name": "Super Bonus", "note": "", "cost": "400x" }
+        { "name": "Hot Tip", "note": "Free spins trigger far more often", "cost": "3x" },
+        { "name": "Tipped Off", "note": "More free spins, always Stakeout or Last Call", "cost": "6x" },
+        { "name": "Last Call Chance", "note": "More free spins, always Last Call", "cost": "20x" },
+        { "name": "Crackdown", "note": "Reels 2, 3 and 4 are VS reels of 10x or more on every spin", "cost": "1000x" },
+        { "name": "The Raid", "note": "", "cost": "100x" },
+        { "name": "Stakeout", "note": "", "cost": "300x" },
+        { "name": "Double Cross", "note": "Mystery: no feature, The Raid, Stakeout or Last Call", "cost": "500x" }
       ],
-      "finePrint": "Figures are from the current math build and may change before release. Some modes are not available in every jurisdiction."
+      "finePrint": "Figures are from the released game. Some modes are not available in every jurisdiction."
     },
     {
       "slug": "noble-seal",

@@ -11,12 +11,13 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preload" href="assets/fonts/bungee-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=77" />
+  <link rel="stylesheet" href="styles.css?v=86" />
 </head>
 <body>
   <!-- ============ 18+ CHECK ============ -->
   <!-- Asked once per browser. The answer is kept in localStorage; if storage is blocked it asks on every visit. -->
-  <dialog class="age-gate" id="ageGate" closedby="none" aria-labelledby="ageTitle" aria-describedby="ageText">
+  <!-- autofocus on the dialog itself, so opening it doesn't put a focus ring on the first button. -->
+  <dialog class="age-gate" id="ageGate" closedby="none" autofocus tabindex="-1" aria-labelledby="ageTitle" aria-describedby="ageText">
     <img src="assets/robot.svg" alt="" width="56" height="54" />
     <h2 id="ageTitle">Are you 18 or older?</h2>
     <p id="ageText">FEMBOTS makes casino games. You need to be 18 or older, and of legal gambling age where you live, to visit this site.</p>
@@ -31,10 +32,11 @@
       try { if (localStorage.getItem(KEY) === '1') return; } catch (e) {}
       var ok = false;
       gate.showModal();
+      gate.focus();
       // Escape doesn't let people skip it. If the browser closes it some other way, put it back.
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ok) e.preventDefault(); }, true);
       gate.addEventListener('cancel', function (e) { e.preventDefault(); });
-      new MutationObserver(function () { if (!ok && !gate.open) gate.showModal(); }).observe(gate, { attributes: true, attributeFilter: ['open'] });
+      new MutationObserver(function () { if (!ok && !gate.open) { gate.showModal(); gate.focus(); } }).observe(gate, { attributes: true, attributeFilter: ['open'] });
       document.getElementById('ageYes').addEventListener('click', function () {
         ok = true;
         try { localStorage.setItem(KEY, '1'); } catch (e) {}
@@ -50,9 +52,8 @@
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#top">Home</a>
-      <a href="#games">Games</a>
-      <a href="#about">Studio</a>
       <a href="#spotlight">Spotlight</a>
+      <a href="#games">Games</a>
       <a href="#contact">Partners</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
@@ -83,12 +84,10 @@
         <h1 class="wordmark reveal" aria-label="FEMBOTS">
           <span class="glitch">FEMBOTS</span>
         </h1>
-        <p class="hero-sub reveal">
-          An independent slot provider making games for Stake Engine. <span data-production>Two titles are</span> in production now, each with its own characters, art and math.
-        </p>
+        <p class="hero-tag reveal">We make the slots. <span>You want to play.</span></p>
         <div class="hero-cta reveal">
           <a class="btn btn-primary" href="#games">See our games</a>
-          <a class="btn btn-ghost" href="#about">Who we are</a>
+          <a class="btn btn-ghost" href="#contact">Partner with us</a>
         </div>
       </div>
       <a class="scroll-cue" href="#studio-stats" aria-label="Scroll to the provider stats"><span></span></a>
@@ -107,61 +106,6 @@
       <div class="stat reveal"><b>Stake</b><span>Where our games are played</span></div>
     </section>
 
-    <!-- ============ GAMES ============ -->
-    <section class="section games" id="games">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Catalogue</p>
-          <h2>Our games</h2>
-        </div>
-        <div class="filters" role="tablist" aria-label="Filter games">
-          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All <i data-count="all">0</i></button>
-          <button class="filter" data-filter="released" role="tab" aria-selected="false">Released <i data-count="released">0</i></button>
-          <button class="filter" data-filter="coming-soon" role="tab" aria-selected="false">Coming soon <i data-count="coming-soon">0</i></button>
-        </div>
-      </div>
-      <div class="game-grid" id="gameGrid"></div>
-      <p class="empty" id="gamesEmpty" hidden>Our first release is on its way. Check back soon.</p>
-    </section>
-
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about">
-      <div class="about-head">
-        <p class="eyebrow">Who we are</p>
-        <h2>Small studio.<br /><span class="outline">Loud games.</span></h2>
-        <p class="lead">
-          FEMBOTS is an independent slot provider. We make a small number of games and put a lot into each one: original characters, animation that feels good on every spin, and math that is simulated and tuned before anyone plays.
-        </p>
-      </div>
-      <div class="pillars">
-        <article class="pillar reveal">
-          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5 19 5a2.1 2.1 0 0 0-3-3l-9.5 9.5"/><path d="M6.5 11.5c-2 0-3.5 1.6-3.5 3.6 0 1.6-.6 2.8-2 3.4 1 .9 2.6 1.5 4.3 1.5 3 0 5.2-2.2 5.2-5 0-1.9-1.6-3.5-4-3.5Z"/></svg></span>
-          <h3>Art first</h3>
-          <p>Every game starts with a world and a character. Symbols are cut and rigged so they move and land with weight.</p>
-        </article>
-        <article class="pillar reveal">
-          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M6 17c2.5 0 3-10 6-10s3.5 10 6 10"/><path d="M12 7v10" stroke-dasharray="1.5 2.5"/></svg></span>
-          <h3>Simulated math</h3>
-          <p>Our games are built on Stake Engine's official Math SDK, and every mode is simulated and tuned to its published RTP before release.</p>
-        </article>
-        <article class="pillar reveal">
-          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18M12 3v18M18 3v18"/><rect x="4" y="13" width="4" height="3" rx="1" fill="currentColor"/><rect x="10" y="6" width="4" height="3" rx="1" fill="currentColor"/><rect x="16" y="10" width="4" height="3" rx="1" fill="currentColor"/></svg></span>
-          <h3>Mixed sound</h3>
-          <p>Music and sound effects are mixed and mastered for phones and desktops, so wins sound big without wearing you out.</p>
-        </article>
-        <article class="pillar reveal">
-          <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 15H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 4h13a1.5 1.5 0 0 1 1.5 1.5V9"/><path d="M7 19h6M10 15v4"/><rect x="15.5" y="11" width="6" height="10" rx="1.5"/><path d="M18 18.5h1"/></svg></span>
-          <h3>Phone and desktop</h3>
-          <p>Our games play in the browser on phones and desktops, wherever Stake runs.</p>
-        </article>
-      </div>
-      <p class="platforms">
-        <span>Built on <b>Engine</b>.</span> <span>Played on <b>Stake</b>.</span>
-      </p>
-    </section>
-
-
     <!-- ============ SPOTLIGHT ============ -->
     <section class="section spotlight" id="spotlight">
       <div class="section-head">
@@ -178,6 +122,24 @@
       <!-- main.js adds one panel per game marked "In review" in data/games.json. They share one grid cell,
            so the box is always as tall as the tallest game. -->
       <div class="spot-stack" id="spotStack"></div>
+    </section>
+
+
+    <!-- ============ GAMES ============ -->
+    <section class="section games" id="games">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Catalogue</p>
+          <h2>Our games</h2>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter games">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All <i data-count="all">0</i></button>
+          <button class="filter" data-filter="released" role="tab" aria-selected="false">Released <i data-count="released">0</i></button>
+          <button class="filter" data-filter="coming-soon" role="tab" aria-selected="false">Coming soon <i data-count="coming-soon">0</i></button>
+        </div>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+      <p class="empty" id="gamesEmpty" hidden>Our first release is on its way. Check back soon.</p>
     </section>
 
 
@@ -211,23 +173,36 @@
 
 
   <!-- ============ FOOTER ============ -->
+  <!-- Three even columns (page links, socials, the 18+ note), a large FEMBOTS wordmark across the full width, then the
+       copyright bar. -->
   <footer class="footer">
-    <div class="footer-top">
-      <a class="brand" href="#top"><img src="assets/robot.svg" alt="" width="28" height="27" /><span>FEMBOTS</span></a>
-      <nav>
-        <a href="#games">Games</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+    <div class="footer-grid">
+      <nav class="footer-col" aria-label="Footer">
+        <h4>Explore</h4>
+        <div class="footer-links">
+          <a href="#top">Home</a>
+          <a href="#spotlight">Spotlight</a>
+          <a href="#games">Games</a>
+          <a href="#contact">Partners</a>
+        </div>
       </nav>
+      <div class="footer-col">
+        <h4>Follow us</h4>
+        <a class="social" href="https://x.com/fembotsgaming" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg><span>@fembotsgaming</span></a>
+      </div>
+      <div class="footer-col footer-safe">
+        <h4><span class="age">18+</span> Play responsibly</h4>
+        <p>Our games are for adults only. Play only where gambling is legal for you.</p>
+        <a class="help" href="https://www.begambleaware.org/" target="_blank" rel="noopener">Need help? BeGambleAware.org<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a>
+      </div>
     </div>
-    <p class="footer-note">
-      <span class="age">18+</span>
-      <span>Our games are for adults only. Play responsibly, and only where gambling is legal for you.
-        <span class="help">Need help? <a href="https://www.begambleaware.org/" target="_blank" rel="noopener">BeGambleAware.org<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></span></span>
-    </p>
-    <p class="footer-copy">© <span id="year">2026</span> FEMBOTS. All rights reserved.</p>
+    <div class="footer-mark" aria-hidden="true">FEMBOTS</div>
+    <div class="footer-bar">
+      <p>© <span id="year">2026</span> FEMBOTS. All rights reserved.</p>
+      <a href="#top" class="to-top">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
   </footer>
 
-  <script src="main.js?v=77"></script>
+  <script src="main.js?v=86"></script>
 </body>
 </html>

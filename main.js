@@ -413,6 +413,7 @@
     });
     if (grid) render('all');
 
+
     // ----- Contact email (only if set) -----
     const emailBtn = document.getElementById('contactEmail');
     if (data.contactEmail && emailBtn) {

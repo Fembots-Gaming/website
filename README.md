@@ -7,7 +7,7 @@ The website for FEMBOTS, an independent slot provider making games for Stake Eng
 ## What's on it
 
 - A hero with the FEMBOTS robot, whose eye follows the mouse
-- The games catalogue: Midnight Broker and Noble Seal
+- The games catalogue: Dope Detective and Noble Seal
 - About, partners and contact sections
 
 ## Running it locally
