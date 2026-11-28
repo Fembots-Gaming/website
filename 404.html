@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page not found | FEMBOTS</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#09090d" />
+  <meta name="theme-color" content="#0e090c" />
   <!-- GitHub Pages serves this page for any missing address, at any depth, so links point at /website/.
        The fonts fall back to a relative path so the page also looks right when opened locally. -->
   <link rel="icon" type="image/svg+xml" href="/website/assets/robot.svg" />
   <style>
     @font-face { font-family: 'Bungee'; font-weight: 400; font-display: swap; src: url(/website/assets/fonts/bungee-latin.woff2) format('woff2'), url(assets/fonts/bungee-latin.woff2) format('woff2'); }
     @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url(/website/assets/fonts/inter-latin.woff2) format('woff2'), url(assets/fonts/inter-latin.woff2) format('woff2'); }
-    :root { --bg: #09090d; --ink: #f4f3f8; --muted: #9b9aa8; --accent: #9d8bff; --pink: #ff3d6e; }
+    :root { --bg: #0e090c; --ink: #f7f2f5; --muted: #a99aa3; --accent: #ff3d8b; --pink: #ff3d8b; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; }
     html, body { height: 100%; }
     body {
@@ -21,14 +21,14 @@
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased;
     }
 
-    /* ---- Backdrop: a soft violet glow ---- */
-    .glow { position: fixed; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 40%, rgba(157,139,255,.22), transparent 70%); pointer-events: none; }
+    /* ---- Backdrop: a soft pink glow ---- */
+    .glow { position: fixed; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 40%, rgba(255,61,139,.22), transparent 70%); pointer-events: none; }
 
     main { position: relative; z-index: 1; max-width: 560px; }
 
     /* ---- The dead robot ---- */
     .bot { position: relative; width: clamp(120px, 30vw, 160px); margin: 0 auto 8px; transform: rotate(-14deg); animation: twitch 5s infinite; }
-    .bot svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(157,139,255,.45)); }
+    .bot svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(255,61,139,.45)); }
     /* Every so often it jolts, like a last spark went through it. */
     @keyframes twitch { 0%, 86%, 100% { transform: rotate(-14deg); } 88% { transform: rotate(-9deg) translateY(-3px); } 90% { transform: rotate(-16deg); } 92% { transform: rotate(-12deg); } 94% { transform: rotate(-14deg); } }
     /* Smoke from the top of its head. */
@@ -38,25 +38,25 @@
     .smoke i:nth-child(2) { animation-delay: 1.2s; }
     .smoke i:nth-child(3) { animation-delay: 2.4s; }
     @keyframes puff { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 15% { opacity: .7; } 100% { opacity: 0; transform: translate(26px, -90px) scale(2.6); } }
-    .shadow { width: 110px; height: 14px; margin: 0 auto 18px; border-radius: 50%; background: radial-gradient(rgba(157,139,255,.35), transparent 70%); }
+    .shadow { width: 110px; height: 14px; margin: 0 auto 18px; border-radius: 50%; background: radial-gradient(rgba(255,61,139,.35), transparent 70%); }
 
     /* ---- 404 ---- */
     .code { position: relative; display: inline-block; font-family: 'Bungee', system-ui, sans-serif; font-size: clamp(5rem, 26vw, 9.5rem); line-height: .9; letter-spacing: .04em;
-      color: var(--ink); text-shadow: 0 0 40px rgba(157,139,255,.55); }
+      color: var(--ink); text-shadow: 0 0 40px rgba(255,61,139,.55); }
 
     h1 { margin: 22px 0 12px; font-family: 'Bungee', system-ui, sans-serif; font-weight: 400; font-size: clamp(1.5rem, 6vw, 2.2rem); }
     p { color: var(--muted); margin-bottom: 30px; }
-    /* Same look as the spotlight arrows on the main site: a rounded square-ish tile in see-through violet
-       that fills with violet on hover, while the arrow nudges back toward home. */
+    /* Same look as the spotlight arrows on the main site: a rounded square-ish tile in see-through pink
+       that fills with pink on hover, while the arrow nudges back toward home. */
     a {
       display: inline-flex; align-items: center; gap: 12px; height: 50px; padding: 0 22px 0 18px;
-      border-radius: 14px; border: 1px solid rgba(157,139,255,.25); background: rgba(157,139,255,.1); color: #b9adff;
+      border-radius: 14px; border: 1px solid rgba(255,61,139,.25); background: rgba(255,61,139,.1); color: #ff8fbd;
       text-decoration: none; font-weight: 800; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase;
       transition: background .2s, border-color .2s, color .2s;
     }
     a .arrow { display: grid; place-items: center; transition: transform .2s; }
     a svg { width: 20px; height: 20px; }
-    a:hover { background: var(--accent); border-color: var(--accent); color: #0b0a14; }
+    a:hover { background: var(--accent); border-color: var(--accent); color: #14070d; }
     a:hover .arrow { transform: translateX(-3px); }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 

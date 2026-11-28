@@ -6,23 +6,15 @@
   const slugify = (s) => String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const list = (v) => (Array.isArray(v) ? v : []);
   let showGameFor = () => {};  // replaced once the spotlight is built
+  const contactCfg = { key: '', email: '' };  // filled in from data/games.json, used by the contact pop-up
 
-  // ---------- Nav: solid on scroll, mobile menu ----------
+  // ---------- Nav: solid on scroll ----------
   const nav = document.querySelector('.nav');
-  const toggle = document.getElementById('navToggle');
   const links = document.getElementById('navLinks');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  const setMenu = (open) => {
-    links.classList.toggle('open', open);
-    nav.classList.toggle('menu-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  };
-  toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
-  links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
   // ---------- Nav: light up the link for the section on screen ----------
   // The current section is the last one whose top has passed just below the nav. At the very bottom of
@@ -128,7 +120,6 @@
     freezeSpyOn(hash === '#' ? '#top' : hash);
     window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     history.replaceState(null, '', hash === '#top' ? location.pathname + location.search : hash);
-    setMenu(false);
   });
 
   // ---------- Hero robot: the eye follows the mouse, blinks, and looks around when the mouse is still ----------
@@ -194,12 +185,19 @@
     document.querySelectorAll('[data-production]').forEach((el) => {
       el.textContent = `${WORDS[n] || n} ${n === 1 ? 'title is' : 'titles are'}`;
     });
-    document.querySelectorAll('[data-count-games]').forEach((el) => { el.textContent = n; });
+    // The stat counts released games; with none out yet it counts the ones in production instead.
+    const released = games.length - n;
+    document.querySelectorAll('[data-count-games]').forEach((el) => { el.textContent = released || n; });
+    document.querySelectorAll('[data-count-label]').forEach((el) => {
+      el.textContent = released ? (released === 1 ? 'Game released' : 'Games released') : 'Games in production';
+    });
     const track = document.getElementById('tickerTrack');
     if (track) {
       const one = [
         '<span>FEMBOTS</span>',
-        `<b>${n} ${n === 1 ? 'game' : 'games'} in production</b>`,
+        released
+          ? `<b>${released} ${released === 1 ? 'game' : 'games'} out now</b>`
+          : `<b>${n} ${n === 1 ? 'game' : 'games'} in production</b>`,
         ...games.map((g) => `<span>${esc(g.title)}</span>`),
         '<b>Built on Engine</b>', '<b>Played on Stake</b>',
       ].join('');
@@ -263,7 +261,7 @@
     };
 
     // ----- Spotlight: one game at a time -----
-    // Only games marked "In review" show here. The arrows step through them, wrapping round at the ends;
+    // Only games ticked "In the Spotlight" (inReview) show here. The arrows step through them, wrapping round at the ends;
     // with none, the section and its nav link hide.
     const stack = document.getElementById('spotStack');
     if (stack) {
@@ -271,6 +269,13 @@
         .map((g) => `<div class="spot-game" data-game="${esc(g.slug)}">${spotCard(g, { id: true, button: true })}</div>`).join('');
     }
     const gamePanels = stack ? [...stack.querySelectorAll('.spot-game')] : [];
+    // The heading follows what's featured: "Out now" when every game is released, "Up next" when none is.
+    const featured = games.filter((g) => g.inReview);
+    const spotTitle = document.getElementById('spotTitle');
+    if (spotTitle && featured.length) {
+      const live = featured.filter((g) => g.status === 'released').length;
+      spotTitle.textContent = live === featured.length ? 'Out now' : live === 0 ? 'Up next' : 'Featured';
+    }
     const spotlight = document.getElementById('spotlight');
     const spotNav = document.querySelector('.spot-nav');
     const spotCount = spotNav && spotNav.querySelector('.spot-count');
@@ -402,6 +407,11 @@
       const f = el.dataset.count;
       el.textContent = f === 'all' ? games.length : games.filter((g) => g.status === f).length;
     });
+    // A filter with no games hides; when every game has the same status the filters add nothing, so they all hide.
+    const statusFilters = [...document.querySelectorAll('.filter[data-filter]:not([data-filter="all"])')];
+    statusFilters.forEach((btn) => { btn.hidden = !games.some((g) => g.status === btn.dataset.filter); });
+    const filterBar = document.querySelector('.filters');
+    if (filterBar) filterBar.hidden = statusFilters.filter((b) => !b.hidden).length < 2;
     document.querySelectorAll('.filter[data-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter[data-filter]').forEach((b) => {
@@ -414,12 +424,9 @@
     if (grid) render('all');
 
 
-    // ----- Contact email (only if set) -----
-    const emailBtn = document.getElementById('contactEmail');
-    if (data.contactEmail && emailBtn) {
-      emailBtn.href = `mailto:${String(data.contactEmail).trim()}`;
-      emailBtn.hidden = false;
-    }
+    // ----- Where the contact form sends to -----
+    contactCfg.key = String(data.contactFormKey || '').trim();
+    contactCfg.email = String(data.contactEmail || '').trim();
 
     // A link straight to a game (such as .../#noble-seal) has something to land on now.
     if (location.hash.length > 1) {
@@ -470,6 +477,111 @@
     els.forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el); });
   } else {
     els.forEach((el) => el.classList.add('in'));
+  }
+
+  // ---------- Contact pop-up ----------
+  // With a Web3Forms access key ("contactFormKey" in data/games.json) the message is sent from the page and lands in
+  // the inbox that key belongs to. With only "contactEmail" set, the visitor's email app opens with the message
+  // written out. The key is meant to be public: it can only send to that one inbox.
+  const contactModal = document.getElementById('contactModal');
+  if (contactModal) {
+    const form = document.getElementById('contactForm');
+    const done = contactModal.querySelector('.contact-done');
+    const status = form.querySelector('.form-status');
+    const sendBtn = form.querySelector('.form-send');
+    const fields = ['name', 'email', 'message'].map((n) => form.elements[n]);
+    const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+    const setStatus = (msg, isError) => { status.textContent = msg || ''; status.classList.toggle('is-error', !!isError); };
+    const markField = (input, msg) => {
+      const label = input.closest('.field');
+      label.classList.toggle('is-bad', !!msg);
+      let err = label.querySelector('.err');
+      if (msg && !err) { err = document.createElement('small'); err.className = 'err'; label.append(err); }
+      if (err) { if (msg) err.textContent = msg; else err.remove(); }
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    };
+    const check = (input) => {
+      const v = input.value.trim();
+      let msg = '';
+      if (!v) msg = input.name === 'name' ? 'Enter your name' : input.name === 'email' ? 'Enter your email' : 'Write a message';
+      else if (input.name === 'email' && !emailOk(v)) msg = 'Enter a valid email, like name@company.com';
+      markField(input, msg);
+      return !msg;
+    };
+    // Errors show after leaving a field or pressing Send, and clear as soon as the field is fixed.
+    fields.forEach((input) => {
+      input.addEventListener('blur', () => { if (input.value.trim()) check(input); });
+      input.addEventListener('input', () => { if (input.closest('.field').classList.contains('is-bad')) check(input); });
+    });
+
+    const openContact = () => {
+      form.hidden = false; done.hidden = true; setStatus('');
+      contactModal.showModal();
+      contactModal.scrollTop = 0;
+      if (!reduceMotion.matches) {
+        contactModal.animate({ opacity: [0, 1], transform: ['translateY(24px) scale(.97)', 'none'] }, { duration: 380, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      }
+      // On a phone, popping the keyboard up straight away hides half the form, so only focus on bigger screens.
+      if (window.matchMedia('(min-width: 700px)').matches) form.elements.name.focus({ preventScroll: true });
+    };
+    const closeContact = () => {
+      if (!contactModal.open) return;
+      if (reduceMotion.matches) { contactModal.close(); return; }
+      const anim = contactModal.animate({ opacity: [1, 0], transform: ['none', 'translateY(16px) scale(.98)'] }, { duration: 200, easing: 'ease-in' });
+      anim.onfinish = () => contactModal.close();
+    };
+    document.querySelectorAll('[data-contact-open]').forEach((b) => b.addEventListener('click', openContact));
+    contactModal.querySelector('.modal-close').addEventListener('click', closeContact);
+    contactModal.querySelector('[data-contact-close]').addEventListener('click', closeContact);
+    contactModal.addEventListener('click', (e) => { if (e.target === contactModal) closeContact(); });
+    contactModal.addEventListener('cancel', (e) => { e.preventDefault(); closeContact(); });
+
+    const showDone = () => {
+      form.reset();
+      form.hidden = true; done.hidden = false;
+      done.querySelector('[data-contact-close]').focus({ preventScroll: true });
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('');
+      const bad = fields.filter((input) => !check(input));
+      if (bad.length) { bad[0].focus(); return; }
+      if (form.elements.botcheck.checked) { showDone(); return; }  // a bot: pretend it worked
+
+      const v = (n) => form.elements[n].value.trim();
+      const subject = `Website message from ${v('name')}${v('company') ? ` (${v('company')})` : ''}`;
+
+      if (contactCfg.key) {
+        sendBtn.disabled = true; sendBtn.textContent = 'Sending…';
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              access_key: contactCfg.key, subject, from_name: 'FEMBOTS website',
+              name: v('name'), email: v('email'), company: v('company') || '-', message: v('message'), botcheck: '',
+            }),
+          });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.success === false) throw new Error(out.message || 'failed');
+          showDone();
+        } catch (err) {
+          setStatus(contactCfg.email
+            ? `Your message couldn't be sent. Try again, or email us at ${contactCfg.email}.`
+            : "Your message couldn't be sent. Check your connection and try again.", true);
+        } finally {
+          sendBtn.disabled = false; sendBtn.textContent = 'Send message';
+        }
+      } else if (contactCfg.email) {
+        const body = `${v('message')}\n\n${v('name')}${v('company') ? `, ${v('company')}` : ''}\n${v('email')}`;
+        location.href = `mailto:${contactCfg.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        setStatus(`Your email app should open with the message ready to send. If it doesn't, email us at ${contactCfg.email}.`);
+      } else {
+        setStatus("The contact form isn't connected yet. Try again later.", true);
+      }
+    });
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();

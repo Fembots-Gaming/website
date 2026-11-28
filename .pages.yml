@@ -40,7 +40,7 @@ content:
                 - value: released
                   label: Released
           - name: inReview
-            label: In review (show under "Up next")
+            label: In the Spotlight (headed "Out now", "Up next" or "Featured" to match)
             type: boolean
           - name: release
             label: Tag text
@@ -169,5 +169,9 @@ content:
 
       - name: contactEmail
         label: Contact email
-        description: Shows an "Email us" button in the Partners section. Leave empty to hide it.
+        description: Shown if the contact form can't send. With no form key below, the form opens the visitor's email app addressed here.
+        type: string
+      - name: contactFormKey
+        label: Contact form key (Web3Forms)
+        description: The access key from web3forms.com. Messages from the Contact us form go to the inbox it was made for.
         type: string

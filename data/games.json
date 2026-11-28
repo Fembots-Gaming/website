@@ -1,11 +1,12 @@
 {
   "contactEmail": "",
+  "contactFormKey": "",
   "games": [
     {
       "slug": "dope-detective",
       "title": "Dope Detective",
       "status": "released",
-      "inReview": false,
+      "inReview": true,
       "release": "",
       "playUrl": "",
       "cover": "assets/dd/cover-tall.webp",
@@ -56,9 +57,9 @@
     {
       "slug": "noble-seal",
       "title": "Noble Seal",
-      "status": "coming-soon",
+      "status": "released",
       "inReview": true,
-      "release": "Coming soon",
+      "release": "",
       "playUrl": "",
       "cover": "assets/ns/cover-tall.webp",
       "coverAlt": "A seal in a knight's helmet and red cape, raising a sword over a market town at sunset",
@@ -103,7 +104,7 @@
         { "name": "Super Buy", "note": "", "cost": "300x" },
         { "name": "Mystery", "note": "No feature, Super or Epic", "cost": "500x" }
       ],
-      "finePrint": "Figures are from the current math build and may change before release. Some modes are not available in every jurisdiction."
+      "finePrint": "Figures are from the released game. Some modes are not available in every jurisdiction."
     }
   ]
 }

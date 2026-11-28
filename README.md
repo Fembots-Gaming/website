@@ -38,6 +38,6 @@ Then open http://localhost:8000.
 
 Go to [app.pagescms.org](https://app.pagescms.org), sign in with GitHub and open **Fembots-Gaming/website**. Only people with write access to this repo can save. Each save is a commit to `main`, and the live site updates a minute or two later.
 
-Tick **In review** to show a game under "Up next". Games stay in the order of the list.
+Tick **In the Spotlight** to show a game in the Spotlight section. Its heading reads "Out now" when every game there is released, "Up next" when none is, and "Featured" for a mix. Games stay in the order of the list.
 
 The site deploys to GitHub Pages from the `main` branch whenever changes are pushed.
